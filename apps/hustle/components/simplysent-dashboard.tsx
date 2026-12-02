@@ -1,20 +1,24 @@
 "use client";
 
 import * as React from "react";
-import { Badge, Button, Card, CardContent, CardHeader, CardTitle, Tabs, TabsContent, TabsList, TabsTrigger } from "@nomos/ui";
+import { Megaphone, MessageSquareText, Sparkles, TicketPercent } from "lucide-react";
+import { Badge, Button, Card, CardContent, CardHeader, CardTitle, EmptyState, PageSection, Tabs, TabsContent, TabsList, TabsToolbar, TabsTrigger } from "@nomos/ui";
 import { HustleFilters } from "@/components/analytics-filters";
 import { SimplysentProjectDetailsButton } from "@/components/pulse-dashboard";
+import { SimplysentBuildBoard } from "@/components/simplysent-build-board";
+import { SimplysentProducts } from "@/components/simplysent-products";
 
-const factoryColumns = [
-  { title: "Backlog", tone: "muted", tasks: [["Improve product matching", "Product", "SS-142"], ["Add gift occasion filters", "Discovery", "SS-151"]] },
-  { title: "In progress", tone: "accent", tasks: [["MVE5 launch checklist", "Launch", "SS-138"], ["Search results tuning", "Search", "SS-145"]] },
-  { title: "Review", tone: "muted", tasks: [["Recommendation card refresh", "Design", "SS-133"]] },
-  { title: "Done", tone: "muted", tasks: [["Onboarding event tracking", "Analytics", "SS-129"], ["Merchant click attribution", "Analytics", "SS-124"]] },
+export const SIMPLYSENT_TABS = [
+  { value: "build", label: "Build" },
+  { value: "campaigns", label: "Campaigns" },
+  { value: "ads-generator", label: "Ads generator" },
+  { value: "metrics", label: "Metrics" },
+  { value: "engagement", label: "Engagement" },
+  { value: "products", label: "Products" },
+  { value: "survey-questions", label: "Survey questions" },
+  { value: "voucher-codes", label: "Voucher codes" },
 ] as const;
-
-function FactoryBoard() {
-  return <section aria-label="Factory kanban board" data-testid="factory-board" className="overflow-x-auto"><div className="grid min-w-max grid-cols-4 gap-3 pb-2">{factoryColumns.map((column) => <div key={column.title} className="w-64 min-w-0 rounded-xl bg-[var(--muted)]/50 p-3"><div className="mb-3 flex items-center justify-between gap-2"><h2 className="text-sm font-semibold">{column.title}</h2><Badge variant="secondary">{column.tasks.length}</Badge></div><div className="space-y-2">{column.tasks.map(([title, category, key]) => <Card key={key}><CardContent className="space-y-3 p-3"><div className="flex items-start justify-between gap-2"><p className="text-sm font-medium leading-5">{title}</p><Button variant="ghost" size="icon" aria-label={`More actions for ${title}`} className="size-8 min-h-8 shrink-0">···</Button></div><div className="flex items-center justify-between gap-2"><Badge variant="secondary">{category}</Badge><span className="text-xs text-[var(--muted-foreground)]">{key}</span></div></CardContent></Card>)}</div></div>)}</div></section>;
-}
+type SimplysentTab = (typeof SIMPLYSENT_TABS)[number]["value"];
 
 const adMetrics = [
   { label: "CTR", value: "2.84%", change: "+0.32%" },
@@ -57,6 +61,28 @@ function Engagement() {
   return <div className="space-y-4" data-testid="engagement-dashboard"><div className="grid gap-3 sm:grid-cols-2">{metrics.map(([label, value, description]) => <Card key={label}><CardContent className="p-5"><p className="text-sm text-[var(--muted-foreground)]">{label}</p><p className="mt-3 text-3xl font-semibold tracking-tight">{value}</p><p className="mt-2 text-xs leading-5 text-[var(--muted-foreground)]">{description}</p></CardContent></Card>)}</div><Card><CardHeader><CardTitle>Engagement over time</CardTitle><p className="text-xs text-[var(--muted-foreground)]">Daily engaged visit rate · mock data</p></CardHeader><CardContent><div className="flex h-40 items-end gap-2 rounded-xl bg-[var(--muted)]/30 p-4" role="img" aria-label="Daily engaged visit rate sample chart">{[38, 46, 43, 56, 52, 61, 58, 68, 63, 72, 67, 78, 74, 84].map((height, index) => <div key={index} className="flex-1 rounded-t bg-[var(--ring)]" style={{ height: `${height}%`, opacity: 0.42 + index * 0.04 }} />)}</div><div className="mt-3 flex justify-between text-xs text-[var(--muted-foreground)]"><span>Nov 1</span><span>Nov 7</span><span>Nov 14</span><span>Nov 21</span><span>Today</span></div></CardContent></Card></div>;
 }
 
+function Metrics() {
+  return <div className="space-y-8"><PageSection title="Ads manager" description="Paid acquisition performance across Meta campaigns"><AdsManager /></PageSection><PageSection title="Funnel" description="How visitors move through the gift journey"><Funnel /></PageSection></div>;
+}
+
+const placeholders: Partial<Record<SimplysentTab, { icon: React.ReactNode; title: string; description: string }>> = {
+  campaigns: { icon: <Megaphone />, title: "No campaigns yet", description: "Simplysent marketing campaigns will be planned and tracked here." },
+  "ads-generator": { icon: <Sparkles />, title: "Ads generator", description: "Generate ad creative and copy for Simplysent campaigns here." },
+  "survey-questions": { icon: <MessageSquareText />, title: "No survey questions yet", description: "Questions asked in the Simplysent gift survey will be managed here." },
+  "voucher-codes": { icon: <TicketPercent />, title: "No voucher codes yet", description: "Voucher codes for Simplysent promotions will be managed here." },
+};
+
+function TabBody({ tab }: { tab: SimplysentTab }) {
+  if (tab === "build") return <SimplysentBuildBoard />;
+  if (tab === "metrics") return <Metrics />;
+  if (tab === "engagement") return <Engagement />;
+  if (tab === "products") return <SimplysentProducts />;
+  const placeholder = placeholders[tab];
+  return placeholder ? <EmptyState icon={placeholder.icon} title={placeholder.title} description={placeholder.description} /> : null;
+}
+
 export function SimplysentDashboard() {
-  return <Tabs defaultValue="factory" className="space-y-5"><div className="flex flex-col gap-3 border-b border-[var(--border)] md:flex-row md:items-end md:justify-between"><TabsList className="min-w-0 flex-1 border-b-0" label="Simplysent project pages"><TabsTrigger value="factory">Factory</TabsTrigger><TabsTrigger value="ads">Ads</TabsTrigger><TabsTrigger value="funnel">Funnel</TabsTrigger><TabsTrigger value="engagement">Engagement</TabsTrigger></TabsList><div className="flex flex-wrap items-center gap-2 pb-3 md:justify-end"><SimplysentProjectDetailsButton /><HustleFilters mode="simplysent" /></div></div><TabsContent value="factory"><FactoryBoard /></TabsContent><TabsContent value="ads"><AdsManager /></TabsContent><TabsContent value="funnel"><Funnel /></TabsContent><TabsContent value="engagement"><Engagement /></TabsContent></Tabs>;
+  const [tab, setTab] = React.useState<SimplysentTab>("build");
+  // Only the active tab renders, so live data (Todoist, product catalog) loads when its tab is opened.
+  return <Tabs value={tab} onValueChange={(value) => setTab(value as SimplysentTab)} defaultValue="build" className="space-y-5"><TabsToolbar primaryAction={<SimplysentProjectDetailsButton />} actions={<HustleFilters mode="simplysent" className="contents" />}><TabsList className="border-b-0" label="Simplysent project pages">{SIMPLYSENT_TABS.map((item) => <TabsTrigger key={item.value} value={item.value}>{item.label}</TabsTrigger>)}</TabsList></TabsToolbar>{SIMPLYSENT_TABS.map((item) => <TabsContent key={item.value} value={item.value}>{tab === item.value && <TabBody tab={item.value} />}</TabsContent>)}</Tabs>;
 }

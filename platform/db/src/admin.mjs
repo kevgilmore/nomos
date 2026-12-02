@@ -41,3 +41,15 @@ export async function writeFirestoreDocuments(path, documents, { merge = true, b
     if (documents.length) await batch.commit();
   }
 }
+
+/**
+ * Read-only access to a Firestore database in another Google Cloud project.
+ * Credentials come from the runtime service account (or local application-default
+ * credentials); that identity must be granted read access on the target project.
+ */
+export function getExternalAdminFirestore({ projectId, databaseId }) {
+  if (!/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/.test(projectId)) throw new Error("Invalid Google Cloud project id");
+  const name = `external:${projectId}`;
+  const app = getApps().find((item) => item.name === name) ?? initializeApp({ projectId }, name);
+  return databaseId ? getFirestore(app, databaseId) : getFirestore(app);
+}

@@ -11,7 +11,8 @@ function copyFilter(source) {
   const relative = path.relative(appRoot, source);
   if (!relative) return true;
   const segments = relative.split(path.sep);
-  if (segments[0] === "app" && segments[1] === "api" && segments[2] === "ai") return false;
+  // Static exports cannot serve route handlers; production APIs are Firebase Functions behind Hosting rewrites.
+  if (segments[0] === "app" && segments[1] === "api") return false;
   return !segments.includes("node_modules") && !segments.includes("out") && !segments.some((segment) => segment.startsWith(".next"));
 }
 

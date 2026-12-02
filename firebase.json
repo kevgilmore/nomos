@@ -15,6 +15,14 @@
       "predeploy": [
         "npm --prefix \"$RESOURCE_DIR\" run build"
       ]
+    },
+    {
+      "source": "apps/hustle/functions",
+      "codebase": "hustle",
+      "runtime": "nodejs22",
+      "predeploy": [
+        "npm --prefix \"$RESOURCE_DIR\" run build"
+      ]
     }
   ],
   "auth": {
@@ -449,6 +457,13 @@
         }
       ],
       "rewrites": [
+        {
+          "source": "/api/simplysent/**",
+          "function": {
+            "functionId": "hustleApi",
+            "region": "europe-west2"
+          }
+        },
         {
           "source": "/api/ai/**",
           "function": {

@@ -65,7 +65,8 @@ function FilterDropdown({ definition, selected, onSelect }: { definition: Filter
   );
 }
 
-export function HustleFilters({ mode }: { mode: "pulse" | "simplysent" }) {
+/** Pass className="contents" inside TabsToolbar so each filter is a direct toolbar action. */
+export function HustleFilters({ mode, className = "flex flex-wrap gap-2" }: { mode: "pulse" | "simplysent"; className?: string }) {
   const definitions: FilterDefinition[] = mode === "pulse"
     ? [
         { key: "date", label: "Date range", icon: Filter, options: dateOptions },
@@ -78,7 +79,7 @@ export function HustleFilters({ mode }: { mode: "pulse" | "simplysent" }) {
   const [selected, setSelected] = React.useState<Record<string, string>>(() => Object.fromEntries(definitions.map((item) => [item.key, item.options[0].value === "all" ? "all" : item.key === "date" ? (mode === "pulse" ? "12m" : "30d") : item.options[0].value])));
 
   return (
-    <div className="flex flex-wrap gap-2" aria-label={`${mode} filters`}>
+    <div className={className} role="group" aria-label={`${mode} filters`}>
       {definitions.map((definition) => (
         <FilterDropdown
           key={definition.key}

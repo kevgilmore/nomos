@@ -37,3 +37,19 @@ export function TabsContent({ value, children, className }: { value: string; chi
   const panelId = `${context.baseId}-panel-${value}`;
   return <div id={panelId} role="tabpanel" aria-labelledby={triggerId} hidden={context.value !== value} className={className}>{children}</div>;
 }
+
+/**
+ * One responsive row for page tabs plus their actions (a primary button and filters).
+ * Layout follows the space the page actually has (container queries), not the window:
+ * - narrow / phone (< 28rem): actions sit above the tabs; the primary action spans the
+ *   full width and the remaining actions share a two-column grid.
+ * - medium / iPad (28rem – 72rem): actions sit above the tabs in one right-aligned row.
+ * - wide / desktop (≥ 72rem): tabs on the left, actions on the right, sharing the border.
+ * Every action is a size "sm" Button so the row keeps one control height. Actions are
+ * laid out as direct children; a wrapper may use the `contents` class to pass its
+ * buttons through.
+ */
+export function TabsToolbar({ children, primaryAction, actions, className }: { children: React.ReactNode; primaryAction?: React.ReactNode; actions?: React.ReactNode; className?: string }) {
+  const hasActions = !!(primaryAction || actions);
+  return <div data-nomos-tabs-toolbar className={cn("@container border-b border-[var(--border)]", className)}><div className="flex flex-col-reverse gap-3 @6xl:flex-row @6xl:items-end @6xl:justify-between @6xl:gap-6"><div className="min-w-0 @6xl:flex-1">{children}</div>{hasActions && <div data-nomos-toolbar-actions className="grid grid-cols-2 gap-2 *:min-w-0 *:w-full [&>.contents>*]:w-full [&>.contents>*]:min-w-0 @md:flex @md:flex-wrap @md:items-center @md:*:w-auto @md:[&>.contents>*]:w-auto @md:justify-end @6xl:shrink-0 @6xl:flex-nowrap @6xl:pb-1.5">{primaryAction && <div data-nomos-toolbar-primary className="col-span-2 flex *:w-full @md:*:w-auto">{primaryAction}</div>}{actions}</div>}</div></div>;
+}

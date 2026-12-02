@@ -143,7 +143,7 @@ export function SimplysentProjectDetailsButton() {
       }
     } catch { window.localStorage.removeItem("hustle-projects"); }
   }, []);
-  return <><Button onClick={() => setEditing(true)} className="bg-[var(--ring)] text-white hover:bg-[var(--primary)]">Project details</Button>{editing && <ProjectForm project={project} onCancel={() => setEditing(false)} onSave={(updated) => {
+  return <><Button size="sm" onClick={() => setEditing(true)} className="bg-[var(--ring)] text-[var(--primary-foreground)] hover:bg-[var(--primary)]">Project details</Button>{editing && <ProjectForm project={project} onCancel={() => setEditing(false)} onSave={(updated) => {
     setProject(updated);
     try {
       const stored = window.localStorage.getItem("hustle-projects");

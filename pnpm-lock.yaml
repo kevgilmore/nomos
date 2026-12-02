@@ -287,6 +287,9 @@ importers:
       '@nomos/data':
         specifier: workspace:*
         version: link:../../platform/data
+      '@nomos/db':
+        specifier: workspace:*
+        version: link:../../platform/db
       '@nomos/ui':
         specifier: workspace:*
         version: link:../../platform/ui
