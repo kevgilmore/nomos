@@ -96,8 +96,10 @@ await run(packageManager.command, [...packageManager.prefix, "--filter", "@nomos
 await run(process.execPath, [path.join(repoRoot, "scripts", "prepare-hosting.mjs")]);
 await run("npm", ["--prefix", "platform/functions", "ci"]);
 await run("npm", ["--prefix", "apps/fitness/functions", "ci"]);
+await run("npm", ["--prefix", "apps/hustle/functions", "ci"]);
 await run("npm", ["--prefix", "platform/functions", "run", "build"]);
 await run("npm", ["--prefix", "apps/fitness/functions", "run", "build"]);
+await run("npm", ["--prefix", "apps/hustle/functions", "run", "build"]);
 await validateFitnessExport();
 await validateHostingConfig();
 console.log("Production Hosting build verified: static HTML, client navigation payloads, chunks, and Firebase config are ready.");
