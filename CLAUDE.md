@@ -1,17 +1,16 @@
 # Nomos instructions for Claude Code
 
-Nomos is a platform workspace. Read and follow the repository policy in
-`@AGENTS.md` before changing code.
+Nomos is a platform workspace. The repository policy below is the single
+source of truth; follow it before changing code.
 
-Claude Code should also read the relevant workflow under `.agents/skills/`
-before implementation, verification, fixing, creating an app, or deploying.
-Those skills are repository procedures, not Claude-specific features.
+@AGENTS.md
 
-Use WSL for repository commands:
+Repository workflows live in `.agents/skills/` (exposed to Claude Code through
+the `.claude/skills` symlink). Read the relevant skill before implementation,
+verification, fixing, creating an app, or deploying. Those skills are
+repository procedures, not Claude-specific features.
 
-```bash
-wsl.exe -d Ubuntu --cd /home/kev/code/nomos -- bash -lc 'source "$HOME/.nvm/nvm.sh"; <command>'
-```
+Run repository commands as described in "Verification commands" in AGENTS.md.
 
 For every implementation task, leave permanent tests, run the deterministic
 checks in `AGENTS.md`, and independently verify actual behavior before

@@ -112,10 +112,18 @@ this regress without the current tests detecting it?” If yes, verification FAI
 
 ## Verification commands
 
-Use WSL for this checkout:
+Run commands from the repository root with the nvm-managed Node runtime.
+
+On Windows, use the WSL checkout:
 
 ```bash
 wsl.exe -d Ubuntu --cd /home/kev/code/nomos -- bash -lc 'source "$HOME/.nvm/nvm.sh"; <command>'
+```
+
+On macOS or Linux, run directly in the checkout:
+
+```bash
+source "$HOME/.nvm/nvm.sh"; <command>
 ```
 
 Run `pnpm lint`, `pnpm typecheck`, `pnpm build:all`, and affected test commands
